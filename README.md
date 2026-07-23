@@ -1,4 +1,4 @@
-# Zotero Import Preprocessor 1.2.0
+# Zotero Import Preprocessor 1.2.1
 
 A Zotero 9 desktop plugin for importing bibliographic data from both local structured files and academic search-result URLs.
 
@@ -24,7 +24,7 @@ URL compatibility depends on each site's markup, pagination, access policy, and 
 
 ## Install
 
-Download `zotero-import-preprocessor-1.2.0-zotero9.xpi`, open **Tools → Plugins** in Zotero, and drag the XPI into the plugins window.
+Download `zotero-import-preprocessor-1.2.1-zotero9.xpi`, open **Tools → Plugins** in Zotero, and drag the XPI into the plugins window.
 
 Detailed Chinese documentation: [README_CN.md](README_CN.md).
 
@@ -33,7 +33,7 @@ Detailed Chinese documentation: [README_CN.md](README_CN.md).
 ```text
 RUN_TESTS.bat
 python scripts/build_xpi.py
-python scripts/validate_package.py dist/zotero-import-preprocessor-1.2.0-zotero9.xpi
+python scripts/validate_package.py dist/zotero-import-preprocessor-1.2.1-zotero9.xpi
 ```
 
 `RUN_TESTS.bat` runs the offline unit, fixture, mock-runtime, syntax, and package checks. Real-site smoke tests remain manual and analysis-only.

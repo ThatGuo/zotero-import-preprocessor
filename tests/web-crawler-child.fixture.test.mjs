@@ -30,6 +30,20 @@ const crawler = globalThis.ZIPP_WebCrawler;
 const fixtures = path.join(path.dirname(actorPath), "..", "..", "tests", "fixtures");
 const fixture = name => fs.readFileSync(path.join(fixtures, name), "utf8");
 
+async function zeroExtractionState(document) {
+  assert.strictEqual(actor.extractStandardMetadata(document), null);
+  assert.deepStrictEqual(actor.extractCandidates(document), []);
+
+  const child = new actorModule.ZIPPWebCrawlerChild();
+  child.document = document;
+  const state = await child.receiveMessage({ name: "getState" });
+
+  assert.strictEqual(state.resultCount, 0);
+  assert.deepStrictEqual(state.candidates, []);
+  assert.strictEqual(state.standardMetadata, null);
+  return state;
+}
+
 const semanticDocument = parseHTML(
   fixture("semantic-scholar-page1.html"),
   "https://www.semanticscholar.org/search?q=transcription&page=1"
@@ -145,6 +159,67 @@ const auth = actor.authenticationState(authDocument);
 assert.strictEqual(auth.required, true);
 assert.strictEqual(auth.captcha, true);
 
+const acmDocument = parseHTML(
+  fixture("acm-detail-unparsed.html"),
+  "https://dl.acm.org/doi/10.1145/3290605.3300233"
+);
+const acmState = await zeroExtractionState(acmDocument);
+assert.strictEqual(acmState.authRequired, false);
+assert.strictEqual(acmState.authKind, "");
+assert.deepStrictEqual(actor.advance(acmDocument), {
+  type: "done",
+  reason: "no-generic-result-list"
+});
+
+const googleScholarDocument = parseHTML(
+  fixture("google-scholar-unusual-traffic.html"),
+  "https://scholar.google.com/sorry/index?continue=https://scholar.google.com/"
+);
+const googleScholarState = await zeroExtractionState(googleScholarDocument);
+const googleScholarAuth = actor.authenticationState(googleScholarDocument);
+assert.strictEqual(googleScholarAuth.required, true);
+assert.strictEqual(googleScholarAuth.kind, "human-verification");
+assert.strictEqual(googleScholarAuth.captcha, true);
+assert.strictEqual(googleScholarState.authRequired, true);
+assert.strictEqual(googleScholarState.authKind, "human-verification");
+
+const jstorDocument = parseHTML(
+  fixture("jstor-access-check.html"),
+  "https://www.jstor.org/stable/26332069"
+);
+const jstorState = await zeroExtractionState(jstorDocument);
+const jstorAuth = actor.authenticationState(jstorDocument);
+assert.strictEqual(jstorAuth.required, true);
+assert.strictEqual(jstorAuth.kind, "human-verification");
+assert.strictEqual(jstorAuth.captcha, true);
+assert.strictEqual(jstorState.authRequired, true);
+assert.strictEqual(jstorState.authKind, "human-verification");
+
+const webOfScienceDocument = parseHTML(
+  fixture("web-of-science-login.html"),
+  "https://access.clarivate.com/login?app=wos"
+);
+const webOfScienceState = await zeroExtractionState(webOfScienceDocument);
+const webOfScienceAuth = actor.authenticationState(webOfScienceDocument);
+assert.strictEqual(webOfScienceAuth.required, true);
+assert.strictEqual(webOfScienceAuth.kind, "institution-login");
+assert.strictEqual(webOfScienceAuth.visiblePassword, false);
+assert.strictEqual(webOfScienceAuth.captcha, false);
+assert.strictEqual(webOfScienceState.authRequired, true);
+assert.strictEqual(webOfScienceState.authKind, "institution-login");
+
+const cnkiDocument = parseHTML(
+  fixture("cnki-security-error.html"),
+  "about:certerror?e=nssFailure2&u=https%3A%2F%2Fwww.cnki.net%2F"
+);
+const cnkiState = await zeroExtractionState(cnkiDocument);
+assert.strictEqual(cnkiState.authRequired, false);
+assert.strictEqual(cnkiState.authKind, "");
+assert.deepStrictEqual(actor.advance(cnkiDocument), {
+  type: "done",
+  reason: "no-generic-result-list"
+});
+
 const shellRecord = core.newRecord({
   itemType: "webpage",
   title: "Search results",
@@ -215,6 +290,11 @@ console.log(JSON.stringify({
   pubmedTranslatorRecordsPreserved: 4,
   scrollFallbackGuard: true,
   authenticationDetection: true,
+  acmSafeZeroResult: true,
+  googleScholarHumanVerification: true,
+  jstorHumanVerification: true,
+  webOfScienceInstitutionLogin: true,
+  cnkiSecurityErrorSafeZeroResult: true,
   pageShellFilter: true,
   connectedPapersRaw: connected.length,
   connectedPapersDeduped: connectedDeduped.records.length,
