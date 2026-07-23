@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "zotero-import-preprocessor@chenghanwu.dev": {
+      "updates": [
+        {
+          "version": "1.2.0",
+          "update_link": "https://github.com/ThatGuo/zotero-import-preprocessor/releases/download/v1.2.0/zotero-import-preprocessor-1.2.0-zotero9.xpi",
+          "update_hash": "sha256:ba249972a9e57749444101725486ee098fb70fad7886999197f07e81ab6ff778",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "9.0",
+              "strict_max_version": "9.0.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

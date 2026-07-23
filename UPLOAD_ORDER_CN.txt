@@ -1,0 +1,17 @@
+Zotero Import Preprocessor v1.2.0 上传顺序
+
+1. 冻结 1.2.0 候选源码，检查未提交和未跟踪文件，排除 .before-* 快照、临时文件与本机启动器。
+2. 在 E:\zotero-dev 的项目外备份目录创建带时间戳备份，并记录文件数、大小和 SHA-256。
+3. 运行 RUN_TESTS.bat，确认全部自动测试和 XPI 验证退出码为 0。
+4. 从冻结源码在两个干净输出目录分别构建，确认两个 1.2.0 XPI 的 SHA-256 完全一致。
+5. 运行：
+   python scripts/validate_package.py dist/zotero-import-preprocessor-1.2.0-zotero9.xpi
+6. 用最终 XPI 在 Zotero 9 隔离测试配置和测试库中执行 docs/RUNTIME_TESTING.md；四站冒烟只做分析，不点击“导入 Zotero”，并确认数据库没有写入。
+7. 核对版本、更新 URL、RELEASE_XPI_SHA256.txt、updates.json 和最终 XPI 哈希；确认冻结源码能够重建同一 XPI。
+8. 提交并推送源码、updates.json 和 RELEASE_XPI_SHA256.txt。
+9. 创建 GitHub Release：
+   Tag: v1.2.0
+   Title: v1.2.0
+10. 上传 dist/zotero-import-preprocessor-1.2.0-zotero9.xpi。
+11. 在未登录环境确认仓库、Release、updates.json 和 XPI 下载地址均返回 HTTP 200。
+12. 重新下载发布资产并计算 SHA-256，确认与本地 XPI、RELEASE_XPI_SHA256.txt 和 updates.json 完全一致。

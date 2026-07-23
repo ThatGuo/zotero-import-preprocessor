@@ -1,0 +1,16 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero Import Preprocessor",
+  "version": "1.2.0",
+  "description": "Clean, normalize, deduplicate, review, and import local literature files and paginated academic search-result URLs into Zotero.",
+  "author": "Chenghan Wu",
+  "applications": {
+    "zotero": {
+      "id": "zotero-import-preprocessor@chenghanwu.dev",
+      "strict_min_version": "9.0",
+      "strict_max_version": "9.0.*",
+      "update_url": "https://raw.githubusercontent.com/ThatGuo/zotero-import-preprocessor/main/updates.json"
+    }
+  },
+  "homepage_url": "https://github.com/ThatGuo/zotero-import-preprocessor"
+}

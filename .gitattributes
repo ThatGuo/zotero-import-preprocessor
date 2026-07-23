@@ -1,0 +1,9 @@
+# Keep source code, documentation, and metadata stable across platforms.
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.xlsx binary
+*.xpi binary
+*.zip binary

@@ -1,0 +1,4 @@
+Article Title,Authors,Publication Year,DOI,Journal,URL,Keywords
+Landscape Archaeology and Visibility,"Smith, John; Jones, Alice",2024,https://doi.org/10.1234/demo.001,Journal of Archaeological Methods,,GIS; visibility
+Duplicate DOI with richer data,"Smith, John; Jones, Alice",2024,doi:10.1234/demo.001,Journal of Archaeological Methods,https://example.org/demo1,GIS; landscape
+Record without DOI,"Bradley, Richard",1998,,Archaeological Dialogues,https://example.org/no-doi,monuments

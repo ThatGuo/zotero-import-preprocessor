@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" windowtype="zotero-import-preprocessor-dialog">
+<head>
+  <meta charset="utf-8" />
+  <meta name="color-scheme" content="light dark" />
+  <title data-l10n-id="zipp-dialog-title">Zotero Multi-format Import Preprocessor</title>
+  <link rel="localization" href="zotero-import-preprocessor.ftl" />
+  <link rel="stylesheet" href="chrome://zotero-import-preprocessor/content/dialog.css" />
+</head>
+<body>
+  <div id="fatal-error" class="fatal-error" hidden="hidden" role="alert">
+    <strong>插件界面初始化失败。</strong>
+    <pre id="fatal-error-details"></pre>
+  </div>
+
+  <header>
+    <h1 data-l10n-id="zipp-heading">Zotero Multi-format Import Preprocessor</h1>
+    <p data-l10n-id="zipp-subheading">Read academic search-result URLs and local literature files, then normalize, deduplicate, review, and import them into Zotero.</p>
+  </header>
+
+  <section class="panel">
+    <div class="section-title">
+      <h2 data-l10n-id="zipp-section-input">1. Input sources</h2>
+    </div>
+
+    <div class="source-block">
+      <div class="source-heading">
+        <h3 data-l10n-id="zipp-local-files">Local literature files</h3>
+        <div class="button-row">
+          <button id="add-files" data-l10n-id="zipp-add-files">Add files</button>
+          <button id="add-folder" data-l10n-id="zipp-add-folder">Add folder</button>
+          <button id="remove-selected" data-l10n-id="zipp-remove-selected">Remove selected</button>
+          <button id="clear-files" data-l10n-id="zipp-clear-files">Clear files</button>
+        </div>
+      </div>
+      <div id="drop-zone" tabindex="0" data-l10n-id="zipp-drop-zone">Drop files or folders here</div>
+      <select id="file-list" multiple="multiple" size="5" aria-label="Input files"></select>
+      <p id="file-summary" class="muted" data-l10n-id="zipp-no-files">No files added.</p>
+    </div>
+
+    <div class="source-block url-source-block">
+      <div class="source-heading">
+        <h3 data-l10n-id="zipp-search-urls">Academic search-result URLs</h3>
+        <div class="button-row">
+          <button id="add-urls" data-l10n-id="zipp-add-urls">Add links</button>
+          <button id="remove-url" data-l10n-id="zipp-remove-url">Remove selected</button>
+          <button id="clear-urls" data-l10n-id="zipp-clear-urls">Clear links</button>
+        </div>
+      </div>
+      <textarea id="url-input" rows="3" data-l10n-id="zipp-url-placeholder" data-l10n-attrs="placeholder" placeholder="Paste one complete browser URL per line"></textarea>
+      <select id="url-list" multiple="multiple" size="4" aria-label="Search-result URLs"></select>
+      <p id="url-summary" class="muted" data-l10n-id="zipp-no-urls">No search-result links added.</p>
+
+      <div class="crawler-options">
+        <label><input id="auto-pagination" type="checkbox" checked="checked" disabled="disabled" /> <span data-l10n-id="zipp-auto-pagination">Automatically continue until no more results are available</span></label>
+        <label><span data-l10n-id="zipp-page-delay">Delay between pages (seconds)</span><input id="page-delay" type="number" min="0.5" max="60" step="0.5" value="1.5" /></label>
+        <label><span data-l10n-id="zipp-max-records">Maximum records per link (0 = unlimited)</span><input id="max-records" type="number" min="0" step="1" value="0" /></label>
+        <label><input id="enrich-crossref" type="checkbox" /> <span data-l10n-id="zipp-enrich-crossref">Use Crossref to complete missing DOI and bibliographic metadata</span></label>
+      </div>
+      <p class="muted" data-l10n-id="zipp-auth-note">If a site requests a CAPTCHA or institutional sign-in, Zotero will open an interactive window. Complete the request there and collection will continue in the same session.</p>
+    </div>
+  </section>
+
+  <section class="panel options-grid">
+    <div>
+      <h2 data-l10n-id="zipp-section-target">2. Import target</h2>
+      <p id="target-library" data-l10n-id="zipp-target-loading">Reading the current Zotero library…</p>
+      <p id="target-collection" data-l10n-id="zipp-target-loading">Reading the current collection…</p>
+      <label><input id="create-batch-collection" type="checkbox" checked="checked" /> <span data-l10n-id="zipp-create-batch">Create a collection for this batch</span></label>
+      <label><span data-l10n-id="zipp-batch-name">Batch collection name</span><input id="batch-name" type="text" /></label>
+    </div>
+    <div>
+      <h2 data-l10n-id="zipp-section-rules">3. Review and audit</h2>
+      <label><input id="mark-probable" type="checkbox" checked="checked" /> <span data-l10n-id="zipp-mark-probable">Tag probable duplicates for review</span></label>
+      <label><input id="mark-review" type="checkbox" checked="checked" /> <span data-l10n-id="zipp-mark-review">Tag records missing key fields</span></label>
+      <label><input id="export-audit" type="checkbox" /> <span data-l10n-id="zipp-export-audit">Export a local audit package</span></label>
+      <label><input id="open-export-folder" type="checkbox" checked="checked" /> <span data-l10n-id="zipp-open-export">Open the output folder after export</span></label>
+      <div class="path-row">
+        <input id="export-path" type="text" readonly="readonly" data-l10n-id="zipp-export-placeholder" data-l10n-attrs="placeholder" placeholder="Select an output folder" />
+        <button id="choose-export-path" data-l10n-id="zipp-choose-folder">Choose folder</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-title">
+      <h2 data-l10n-id="zipp-section-results">4. Analysis results</h2>
+      <div class="button-row">
+        <button id="analyze" class="primary" data-l10n-id="zipp-analyze">Analyze sources</button>
+        <button id="import" class="primary" disabled="disabled" data-l10n-id="zipp-import">Import into Zotero</button>
+      </div>
+    </div>
+    <div class="stats" id="stats">
+      <div><strong id="stat-files">0</strong><span data-l10n-id="zipp-stat-files">Files</span></div>
+      <div><strong id="stat-urls">0</strong><span data-l10n-id="zipp-stat-urls">Search links</span></div>
+      <div><strong id="stat-pages">0</strong><span data-l10n-id="zipp-stat-pages">Web pages</span></div>
+      <div><strong id="stat-original">0</strong><span data-l10n-id="zipp-stat-original">Original records</span></div>
+      <div><strong id="stat-unique">0</strong><span data-l10n-id="zipp-stat-unique">After deduplication</span></div>
+      <div><strong id="stat-exact">0</strong><span data-l10n-id="zipp-stat-exact">Merged</span></div>
+      <div><strong id="stat-probable">0</strong><span data-l10n-id="zipp-stat-probable">Probable duplicates</span></div>
+      <div><strong id="stat-review">0</strong><span data-l10n-id="zipp-stat-review">Needs review</span></div>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-heading">
+        <strong id="progress-status" data-l10n-id="zipp-progress-ready">Ready</strong>
+        <span id="progress-eta" data-l10n-id="zipp-eta-none">Remaining time: —</span>
+      </div>
+      <progress id="progress" max="100" value="0"></progress>
+      <div class="progress-controls">
+        <span id="progress-detail" class="muted" data-l10n-id="zipp-progress-detail-ready">No operation is running.</span>
+        <div class="button-row">
+          <button id="pause" disabled="disabled" data-l10n-id="zipp-pause">Pause</button>
+          <button id="stop" disabled="disabled" class="danger" data-l10n-id="zipp-stop">Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <textarea id="log" readonly="readonly" aria-label="Processing log"></textarea>
+  </section>
+
+  <footer>
+    <span><span data-l10n-id="zipp-plugin-version">Plugin version</span> <span id="version">1.2.0</span> · <span data-l10n-id="zipp-zotero-version">Zotero 9.x only</span></span>
+    <button id="close" data-l10n-id="zipp-close">Close</button>
+  </footer>
+
+  <script src="chrome://zotero/content/include.js"></script>
+  <script src="chrome://zotero-import-preprocessor/content/core.js"></script>
+  <script src="chrome://zotero-import-preprocessor/content/web-crawler.js"></script>
+  <script src="chrome://zotero-import-preprocessor/content/metadata-enrichment.js"></script>
+  <script src="chrome://zotero-import-preprocessor/content/zotero-runtime.js"></script>
+  <script src="chrome://zotero-import-preprocessor/content/dialog.js"></script>
+</body>
+</html>
