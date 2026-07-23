@@ -4,7 +4,6 @@ __pycache__/
 *.pyc
 *.py[cod]
 *.before-*
-START_ZOTERO_DEV.bat
 .agents/
 BUILD_TEST_REPORT.txt
 .DS_Store
