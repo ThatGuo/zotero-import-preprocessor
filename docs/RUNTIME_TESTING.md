@@ -4,7 +4,7 @@
 
 ## 安装与本地文件回归
 
-1. 安装最终候选 XPI，确认插件版本为 1.2.0，且没有兼容性警告；不得用工作区中较早安装的同版本插件代替最终 XPI。
+1. 安装最终候选 XPI，确认插件版本为 1.2.1，且没有兼容性警告；不得用工作区中较早安装的同版本插件代替最终 XPI。
 2. 重启 Zotero，确认“工具 → 多格式导入预处理器…”存在并可打开。
 3. 分别测试 CSV、TSV、XLSX、XLSM、BIB、RIS 和 CSL JSON。
 4. 只点击“分析来源”，确认 Zotero 库中没有新增条目。
@@ -80,7 +80,7 @@ START_ZOTERO_DEV.bat -ConfirmNormalDb
 
 冒烟测试不得成为 `RUN_TESTS.bat` 的默认组成部分，不得自动点击最终导入，不得批量写入 Zotero 数据库。CAPTCHA、登录、SSO 和 MFA 只能由用户手动完成。
 
-当前工作区版本已在 Zotero 9 分析模式完成上述四站冒烟测试，分别得到 Semantic Scholar 20 条、Connected Papers 41→38 条、Nature 1 条和 PubMed 4 条，且没有点击“导入 Zotero”。这只能证明被测工作区版本的回归结果；发布门禁仍要求安装最终生成的 1.2.0 XPI，在隔离配置和测试库中重复验收。
+当前工作区版本已在 Zotero 9 分析模式完成上述四站冒烟测试，分别得到 Semantic Scholar 20 条、Connected Papers 41→38 条、Nature 1 条和 PubMed 4 条，且没有点击“导入 Zotero”。这只能证明被测工作区版本的回归结果；发布门禁仍要求安装最终生成的 1.2.1 XPI，在隔离配置和测试库中重复验收。
 
 另行手工检查多个 URL 与本地文件混合、已知/未知总量进度、暂停继续、中途终止、验证窗口关闭、页面间隔和最大记录数设置。
 
@@ -107,8 +107,8 @@ START_ZOTERO_DEV.bat -ConfirmNormalDb
 
 1. 运行 `RUN_TESTS.bat` 并保存退出码和报告。
 2. 从冻结源码执行两次独立构建，确认两个 XPI 的 SHA-256 完全一致。
-3. 运行 `python scripts/validate_package.py dist/zotero-import-preprocessor-1.2.0-zotero9.xpi`。
+3. 运行 `python scripts/validate_package.py dist/zotero-import-preprocessor-1.2.1-zotero9.xpi`。
 4. 把上述最终 XPI 安装到专用测试配置文件，不得使用日常 Zotero 配置文件。
 5. 先用 `START_ZOTERO_DEV.bat -AuditOnly` 核对正常数据库路径，再通过 `START_ZOTERO_DEV.bat -ConfirmNormalDb` 启动，只执行分析模式的本地格式与四站冒烟测试。
 6. 要求隔离库三项计数为 0，且正常库主文件、WAL、SHM 的前后指纹完全一致；保留守卫 JSON。
-7. 完成验收后再提交、创建 `v1.2.0` 标签和 GitHub Release。
+7. 完成验收后再提交、创建 `v1.2.1` 标签和 GitHub Release。

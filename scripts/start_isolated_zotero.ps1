@@ -300,10 +300,10 @@ if ([string]::IsNullOrWhiteSpace($SandboxRoot)) {
     $SandboxRoot = Join-Path $DevRoot "zotero-import-preprocessor-test-sandboxes"
 }
 if ([string]::IsNullOrWhiteSpace($ProfileDir)) {
-    $ProfileDir = Join-Path $SandboxRoot "zotero-1.2.0-final-profile"
+    $ProfileDir = Join-Path $SandboxRoot "zotero-1.2.1-final-profile"
 }
 if ([string]::IsNullOrWhiteSpace($DataDir)) {
-    $DataDir = Join-Path $SandboxRoot "zotero-1.2.0-final-data"
+    $DataDir = Join-Path $SandboxRoot "zotero-1.2.1-final-data"
 }
 if ([string]::IsNullOrWhiteSpace($NormalDb)) {
     $NormalDb = Join-Path (
@@ -368,7 +368,7 @@ $preferenceFiles = @(
     (Join-Path $resolvedProfileDir "prefs.js")
 ) | Where-Object { Test-Path -LiteralPath $_ }
 
-if (-not $preferenceFiles.Count) {
+if (@($preferenceFiles).Count -eq 0) {
     throw "The isolated profile has no user.js or prefs.js: $resolvedProfileDir"
 }
 
